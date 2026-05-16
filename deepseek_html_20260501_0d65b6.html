@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XGP共享会员教程分享</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0b1120;
+            color: #e2e8f0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(34, 197, 94, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .step-wrapper {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .step-wrapper::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 3rem;
+            bottom: -2rem;
+            width: 2px;
+            background: linear-gradient(to bottom, rgba(51, 65, 85, 0.8), rgba(51, 65, 85, 0.2));
+            z-index: 0;
+        }
+
+        .step-wrapper:last-child::before {
+            display: none;
+        }
+
+        .step-wrapper.completed::before {
+            background: linear-gradient(to bottom, rgba(34, 197, 94, 0.5), rgba(34, 197, 94, 0.1));
+        }
+
+        .step-node {
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 2px solid;
+        }
+
+        .step-node.pending {
+            background: #1e293b;
+            border-color: #475569;
+            color: #64748b;
+        }
+
+        .step-node.current {
+            background: #22c55e;
+            border-color: #4ade80;
+            color: white;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+            transform: scale(1.1);
+        }
+
+        .step-node.done {
+            background: #15803d;
+            border-color: #22c55e;
+            color: white;
+        }
+
+        .step-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .step-card.current {
+            border-color: rgba(34, 197, 94, 0.4);
+            background: rgba(34, 197, 94, 0.06);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(34, 197, 94, 0.1);
+        }
+
+        .step-card.done {
+            border-color: rgba(34, 197, 94, 0.15);
+            opacity: 0.85;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(220, 38, 38, 0.05) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(37, 99, 235, 0.05) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(22, 163, 74, 0.05) 100%);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+        }
+
+        .link-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: 0.5rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .link-chip:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid;
+        }
+
+        .badge-pc {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-console {
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .badge-cloud {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-ea {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-ubisoft {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .badge-riot {
+            background: rgba(249, 115, 22, 0.15);
+            color: #fb923c;
+            border-color: rgba(249, 115, 22, 0.3);
+        }
+
+        .badge-activision {
+            background: rgba(234, 179, 8, 0.15);
+            color: #facc15;
+            border-color: rgba(234, 179, 8, 0.3);
+        }
+
+        .badge-blizzard {
+            background: rgba(14, 165, 233, 0.15);
+            color: #7dd3fc;
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+
+        .hidden-section {
+            display: none !important;
+        }
+
+        .nav-item {
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.15) 0%, transparent 100%);
+            border-left-color: #22c55e;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-fill {
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+        }
+
+        .action-btn:hover {
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .secondary-btn {
+            background: rgba(51, 65, 85, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(71, 85, 105, 0.8);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        :root {
+            --page-bg: #0b1120;
+            --panel: rgba(30, 41, 59, 0.6);
+            --panel-soft: rgba(30, 41, 59, 0.78);
+            --line: rgba(255, 255, 255, 0.08);
+            --muted: #94a3b8;
+            --green: #22c55e;
+            --green-bright: #4ade80;
+        }
+
+        body {
+            background-color: var(--page-bg);
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(34, 197, 94, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+            color: #f6f6f6;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .tracking-tight,
+        .tracking-wider,
+        .tracking-widest {
+            letter-spacing: 0 !important;
+        }
+
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: 56px;
+            background: rgba(30, 41, 59, 0.72);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .app-header-inner {
+            position: relative;
+            height: 56px;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-button {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #22c55e 0%, #047857 100%);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 22px rgba(34, 197, 94, 0.22);
+        }
+
+        .brand-icon i {
+            color: #ffffff;
+            font-size: 21px;
+        }
+
+        .brand-title {
+            font-size: 20px;
+            line-height: 1;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .header-chip {
+            position: absolute;
+            right: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 31px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: rgba(51, 65, 85, 0.6);
+            color: #bbf7d0;
+            font-size: 12px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+        }
+
+        .header-chip-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--green-bright);
+            box-shadow: 0 0 10px rgba(74, 222, 128, 0.9);
+        }
+
+        .site-shell {
+            width: min(928px, calc(100vw - 32px));
+            margin: 0 auto;
+        }
+
+        .site-layout {
+            width: 100%;
+        }
+
+        .home-view {
+            padding: 24px 0 14px;
+            min-height: calc(100vh - 56px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .platform-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 200px);
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .platform-card {
+            position: relative;
+            height: 124px;
+            border-radius: 14px;
+            background: var(--panel);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--line);
+            color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            transition: all 0.25s ease;
+        }
+
+        .platform-card:hover {
+            background: rgba(30, 41, 59, 0.82);
+            border-color: rgba(34, 197, 94, 0.42);
+            transform: translateY(-1px);
+        }
+
+        .platform-card.active {
+            border-color: rgba(34, 197, 94, 0.6);
+            background: rgba(34, 197, 94, 0.08);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(34, 197, 94, 0.14), 0 0 24px rgba(34, 197, 94, 0.2);
+        }
+
+        .platform-card.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -2px;
+            width: 118px;
+            height: 5px;
+            border-radius: 999px 999px 0 0;
+            background: var(--green);
+            box-shadow: 0 -1px 10px rgba(34, 197, 94, 0.55);
+            transform: translateX(-50%);
+        }
+
+        .platform-card i {
+            height: 30px;
+            font-size: 24px;
+            color: #e9e9e9;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .platform-card:not(.active) i,
+        .platform-card:not(.active) .platform-subtitle {
+            color: #94a3b8;
+        }
+
+        .platform-title {
+            font-size: 15px;
+            line-height: 1.2;
+            font-weight: 800;
+            color: #f7f7f7;
+        }
+
+        .platform-subtitle {
+            font-size: 14px;
+            line-height: 1.2;
+            color: #4ade80;
+        }
+
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .home-card {
+            height: 176px;
+            padding: 20px;
+            border-radius: 13px;
+            background: var(--panel);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--line);
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            transition: all 0.25s ease;
+        }
+
+        .home-card:hover {
+            background: rgba(30, 41, 59, 0.82);
+            border-color: rgba(34, 197, 94, 0.42);
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22), 0 0 18px rgba(34, 197, 94, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .home-card-badge {
+            min-height: 25px;
+            padding: 0 12px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .home-card-badge.core {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .home-card-badge.ea {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .home-card-badge.riot {
+            background: rgba(249, 115, 22, 0.15);
+            color: #fb923c;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .home-card-badge.activision {
+            background: rgba(234, 179, 8, 0.15);
+            color: #facc15;
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .home-card-badge.blizzard {
+            background: rgba(14, 165, 233, 0.15);
+            color: #7dd3fc;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .home-card-badge.console {
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .home-card-badge.cloud {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .home-card-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            line-height: 1.25;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-shadow: none;
+            width: 100%;
+        }
+
+        .home-card-title span:last-child {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .home-card-icon {
+            width: 18px;
+            flex: 0 0 auto;
+            display: inline-flex;
+            justify-content: center;
+        }
+
+        .home-card-desc {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.58;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .home-card-steps {
+            margin-top: 12px;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        .home-card-steps strong {
+            color: #4ade80;
+            font-size: 18px;
+            margin-right: 4px;
+        }
+
+        .shop-entry {
+            margin: 0 0 18px;
+            width: 100%;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(249, 115, 22, 0.1) 0%, rgba(30, 41, 59, 0.72) 28%, rgba(30, 41, 59, 0.62) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(249, 115, 22, 0.34);
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+            transition: all 0.25s ease;
+        }
+
+        .shop-entry:hover {
+            border-color: rgba(249, 115, 22, 0.58);
+            background: linear-gradient(90deg, rgba(249, 115, 22, 0.14) 0%, rgba(30, 41, 59, 0.82) 28%, rgba(30, 41, 59, 0.74) 100%);
+            transform: translateY(-1px);
+        }
+
+        .shop-entry-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .shop-entry-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(249, 115, 22, 0.18);
+            border: 1px solid rgba(249, 115, 22, 0.45);
+            color: #fb923c;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+        }
+
+        .shop-entry-title {
+            display: block;
+            font-size: 17px;
+            line-height: 1.25;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .shop-entry-desc {
+            display: block;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .shop-entry-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 145px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 10px 24px rgba(249, 115, 22, 0.28);
+        }
+
+        .support-bar {
+            height: 125px;
+            border-radius: 14px;
+            background: var(--panel);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--line);
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+            transition: all 0.25s ease;
+        }
+
+        .home-bottom-stack {
+            margin-top: auto;
+            padding-top: 0;
+        }
+
+        .support-bar:hover {
+            background: rgba(30, 41, 59, 0.82);
+            border-color: rgba(34, 197, 94, 0.42);
+            transform: translateY(-1px);
+        }
+
+        .support-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .support-title i {
+            color: #ff4b55;
+        }
+
+        .support-qq {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 17px;
+            line-height: 1;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .support-qq-number {
+            min-width: 126px;
+            padding: 7px 14px;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #4ade80;
+            font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        }
+
+        .support-copy {
+            color: #e2e8f0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .beian-footer {
+            text-align: center;
+            padding: 20px 16px 10px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .beian-footer a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .beian-footer a:hover {
+            color: #94a3b8;
+        }
+
+        @media (max-width: 760px) {
+            .app-header-inner {
+                padding: 0 14px;
+            }
+
+            .brand-title {
+                font-size: 18px;
+            }
+
+            .header-chip {
+                right: 14px;
+                padding: 0 10px;
+                font-size: 11px;
+            }
+
+            .site-shell {
+                width: calc(100vw - 28px);
+            }
+
+            .platform-tabs,
+            .tutorial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-card,
+            .home-card {
+                height: auto;
+                min-height: 140px;
+            }
+
+            .support-bar {
+                height: auto;
+                min-height: 125px;
+                padding: 22px 16px;
+            }
+
+            .shop-entry {
+                align-items: flex-start;
+                flex-direction: column;
+                margin-bottom: 24px;
+            }
+
+            .shop-entry-action {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 761px) and (max-width: 930px) {
+            .platform-tabs {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .tutorial-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="app-header">
+        <div class="app-header-inner">
+            <button type="button" class="brand-button" onclick="showHome()">
+                <span class="brand-icon">
+                    <i class="fas fa-gamepad"></i>
+                </span>
+                <span class="brand-title">XGP共享教程</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="site-shell">
+        <div class="site-layout">
+
+            <aside class="hidden">
+                <div class="glass-panel rounded-2xl p-4 sticky top-24">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 px-3">教程目录</h3>
+                    <nav class="space-y-0.5" id="sidebar-nav"></nav>
+
+                    <div class="mt-6 pt-6 border-t border-slate-700/50">
+                        <div class="bg-slate-800/40 rounded-xl p-4 border border-slate-700/50">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <i class="fas fa-headset text-blue-400"></i>
+                                <span class="text-sm font-medium text-slate-200">遇到问题？</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-3">在线时间：9:00 - 23:00</p>
+                            <a href="https://qm.qq.com/q/Z74P8qbXwe" target="_blank" rel="noopener"
+                            class="flex items-center justify-center space-x-2 w-full bg-blue-600 hover:bg-blue-500 text-white py-2.5 rounded-lg transition text-sm font-medium shadow-lg shadow-blue-900/20">
+                            <i class="fab fa-qq"></i>
+                            <span>加入交流群</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="hidden">
+            <button onclick="toggleMobileNav()" class="w-full glass-panel rounded-xl p-4 flex items-center justify-between text-left border border-slate-700/50">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-bars text-slate-400"></i>
+                    <span class="font-medium text-slate-200" id="mobile-nav-title">选择教程版本</span>
+                </div>
+                <i class="fas fa-chevron-down text-slate-500 transition-transform" id="mobile-chevron"></i>
+            </button>
+            <div id="mobile-nav-menu" class="hidden mt-2 glass-panel rounded-xl p-2 space-y-0.5 border border-slate-700/50 max-h-80 overflow-y-auto"></div>
+        </div>
+
+        <main class="w-full">
+
+            <div id="view-home" class="home-view fade-in">
+                <section class="platform-tabs" id="platform-tabs" aria-label="选择平台"></section>
+                <section class="tutorial-grid" id="tutorial-cards" aria-label="教程列表"></section>
+
+                <div class="home-bottom-stack">
+                    <a href="https://e.tb.cn/h.iv3YTnISuGszcIl?tk=r4Pa5PZxP9h" target="_blank" rel="noopener" class="shop-entry">
+                        <span class="shop-entry-main">
+                            <span class="shop-entry-icon">
+                                <i class="fas fa-store"></i>
+                            </span>
+                            <span>
+                                <span class="shop-entry-title">淘宝商品入口</span>
+                                <span class="shop-entry-desc">需要购买或续费 XGP 共享服务，可通过淘宝商品链接下单。</span>
+                            </span>
+                        </span>
+                        <span class="shop-entry-action">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>打开淘宝商品</span>
+                        </span>
+                    </a>
+
+                    <a href="https://qm.qq.com/q/Z74P8qbXwe" target="_blank" rel="noopener" class="support-bar">
+                        <span class="support-title">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>交流群</span>
+                        </span>
+                        <span class="support-qq">
+                            <span>QQ群:</span>
+                            <span class="support-qq-number">768230613</span>
+                        </span>
+                        <span class="support-copy">进群一起联机，有问题群里随时问，还有不定期福利！</span>
+                    </a>
+                </div>
+
+                <div class="beian-footer">
+                    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026012563号</a>
+                </div>
+            </div>
+
+            <div id="view-tutorial" class="hidden-section fade-in">
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <button onclick="showHome()" class="inline-flex items-center space-x-2 text-slate-400 hover:text-white transition group">
+                        <div class="w-8 h-8 rounded-lg bg-slate-800 group-hover:bg-slate-700 flex items-center justify-center transition">
+                            <i class="fas fa-arrow-left text-sm"></i>
+                        </div>
+                        <span class="text-sm font-medium">返回首页</span>
+                    </button>
+
+                    <div class="flex items-center space-x-3 bg-slate-800/50 rounded-full px-4 py-2 border border-slate-700/50">
+                        <span class="text-xs text-slate-400 font-medium">当前进度</span>
+                        <div class="w-24 h-1.5 bg-slate-700 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="progress-fill h-full bg-gradient-to-r from-green-500 to-emerald-400 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <span id="progress-text" class="text-xs font-bold text-green-400 w-8 text-right">0%</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 sm:p-8 mb-6 border border-slate-700/50 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-green-500/10 to-transparent rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+                            <div class="flex-1">
+                                <div id="tutorial-badges" class="mb-3 flex flex-wrap"></div>
+                                <h2 id="tutorial-title" class="text-2xl sm:text-3xl font-black text-white mb-3 tracking-tight"></h2>
+                                <p id="tutorial-desc" class="text-slate-400 leading-relaxed max-w-2xl"></p>
+                            </div>
+                            <div id="tutorial-icon" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-3xl shadow-2xl border border-slate-600/50 flex-shrink-0"></div>
+                        </div>
+
+                        <div id="tutorial-resources" class="flex flex-wrap gap-2 mb-2"></div>
+                    </div>
+                </div>
+
+                <div id="tutorial-prereqs" class="mb-8"></div>
+
+                <div class="mb-10">
+                    <h3 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-6 px-1">详细操作步骤</h3>
+                    <div id="steps-container"></div>
+                </div>
+
+                <div id="tutorial-warnings" class="mb-10"></div>
+
+                <div class="sticky bottom-6 z-40">
+                    <div class="glass-panel rounded-2xl p-4 border border-slate-700/50 shadow-2xl shadow-black/50 max-w-lg mx-auto">
+                        <div class="flex items-center justify-between gap-3">
+                            <button id="btn-prev" onclick="prevStep()" class="secondary-btn px-5 py-3 rounded-xl text-slate-300 font-medium transition flex items-center space-x-2 disabled:opacity-30 disabled:cursor-not-allowed">
+                                <i class="fas fa-chevron-left text-xs"></i>
+                                <span>上一步</span>
+                            </button>
+
+                            <div class="text-center hidden sm:block">
+                                <div class="text-xs text-slate-500 mb-0.5">步骤</div>
+                                <div class="text-sm font-bold text-white">
+                                    <span id="step-current-display">1</span> / <span id="step-total-display">5</span>
+                                </div>
+                            </div>
+
+                            <button id="btn-next" onclick="nextStep()" class="action-btn px-6 py-3 rounded-xl text-white font-bold transition flex items-center space-x-2 flex-1 justify-center sm:flex-none">
+                                <span>下一步</span>
+                                <i class="fas fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-8 text-center border border-slate-700/50 mt-8">
+                    <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center mx-auto mb-4 border border-blue-500/20">
+                        <i class="fas fa-comments text-blue-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">完成设置后遇到问题？</h3>
+                    <p class="text-slate-400 text-sm mb-6 max-w-md mx-auto">如有疑问、想寻找队友，或遇到异地登录挤占等问题，欢迎加入交流群</p>
+                    <a href="https://qm.qq.com/q/Z74P8qbXwe" target="_blank" rel="noopener"
+                    class="inline-flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-xl transition font-bold shadow-lg shadow-blue-900/30">
+                    <i class="fab fa-qq text-lg"></i>
+                    <span>加入交流群：768230613</span>
+                </a>
+                <p class="text-xs text-slate-600 mt-4">群内不定期发放福利，欢迎组队开黑！</p>
+            </div>
+
+            <div class="beian-footer">
+                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026012563号</a>
+            </div>
+        </div>
+
+    </main>
+</div>
+</div>
+
+<script>
+    const tutorials = [{
+        id: 'pc-home',
+        title: 'PC Xbox 第一方家庭共享',
+        desc: '适用于非EA/育碧的XGP游戏。核心逻辑：商店登录共享号，Xbox登录自己号。游戏库最全，操作最简单的PC共享方案。',
+        icon: 'fa-desktop',
+        badges: ['badge-pc'],
+        video: 'BV1di421f7tW',
+        doc: 'https://docs.qq.com/doc/DYmNCeWxVQkVTWkRR',
+        prereqs: [
+            '确保 Windows 系统已更新至最新版本',
+            '电脑区域已改为"香港特别行政区"（设置 → 时间和语言 → 区域）',
+            '准备好店铺提供的 XGPU 共享账号密码',
+            '确保已安装 <strong>Xbox App</strong> 和 <strong>Microsoft Store</strong>'
+        ],
+        prereqLinks: [
+            { text: '打开系统设置', url: 'ms-settings:regionlanguage', icon: 'fa-windows', color: 'border-blue-500/30 text-blue-300 bg-blue-500/10' },
+            { text: '下载 Xbox App', url: 'https://www.xbox.com/zh-CN/apps/xbox-app-for-pc', icon: 'fa-xbox', color: 'border-green-500/30 text-green-300 bg-green-500/10' }
+        ],
+        steps: [{
+            title: '修改系统区域（如未修改）',
+            content: '打开电脑 <strong>[设置]</strong> → <strong>[时间和语言]</strong> → <strong>[区域]</strong>。将"国家或地区"改为 <strong>"香港特别行政区"</strong>。修改后可能需要重启 Microsoft Store。',
+            tip: '不改区会导致搜不到部分游戏，这是微软商店的区域限制机制。',
+            links: [
+                { text: '打开系统区域设置', url: 'ms-settings:regionlanguage', icon: 'fa-windows' },
+                { text: '图解文档参考', url: 'https://docs.qq.com/doc/DYmNCeWxVQkVTWkRR', icon: 'fa-file-alt' }
+            ]
+        }, {
+            title: '登录你的个人 Xbox 账号',
+            content: '打开 <strong>Xbox App</strong>，登录你自己的微软账号。这是你自己的游戏主账号，所有游戏存档、成就、好友列表都将保存在此账号下。<br><br>如果 Xbox App 已登录其他账号，请先退出并登录你自己的账号。',
+            tip: '请务必确认当前登录的是你自己的个人账号，这是保障存档安全的第一步。',
+            warning: '千万不要在 Xbox App 里登录共享账号！否则会覆盖你自己的存档，导致游戏进度永久丢失。',
+            links: [
+                { text: '打开 Xbox App', url: 'xbox:', icon: 'fa-xbox' }
+            ]
+        }, {
+            title: '登录共享账号到微软商店',
+            content: '打开 <strong>Microsoft Store (微软商店)</strong>，点击右上角头像 → <strong>登录</strong>。输入店铺提供的 <strong>XGPU 共享账号</strong>和密码。<br><br>如果登录时弹出要求输入"秘钥"或安全代码的窗口，直接点击右上角的 <strong>"X"</strong> 关闭即可，无需输入。',
+            tip: 'Microsoft Store 和 Xbox App 是两个不同的应用。商店负责提供下载权限，Xbox App 负责运行游戏和存档。',
+            warning: '此步骤是在"微软商店"登录，不是在 Xbox App 登录！两者切勿混淆。',
+            links: [
+                { text: '打开 Microsoft Store', url: 'ms-windows-store:', icon: 'fa-store' }
+            ]
+        }, {
+            title: '处理"账户不匹配"弹窗',
+            content: '登录商店后，系统可能会弹出提示框，显示 <strong>"审阅"</strong> 或 <strong>"账户不匹配"</strong> / <strong>"Account mismatch"</strong>。<br><br>此时，界面上会出现两个选项。必须选择左侧的 <strong>【保持当前设置】(Keep current settings)</strong> 或 <strong>【只为此应用登录】</strong>。',
+            tip: '如果选择错误（如选择"切换"或"始终使用此账号"），可能会导致 Xbox App 也被切换成共享号，从而覆盖存档。',
+            warning: '此步骤非常关键！选错可能导致共享失败、账号异常或存档被覆盖。'
+        }, {
+            title: '验证会员状态并下载游戏',
+            content: '完成上述操作后，打开 <strong>Xbox App</strong>（确保仍登录你自己的号）。<br><br>1. 查看头像旁是否出现 <strong>XGPU 会员标志</strong>（绿色标识）<br>2. 进入 <strong>"Game Pass"</strong> 标签页浏览游戏库<br>3. 点击想玩的游戏，选择 <strong>安装</strong> 或 <strong>游玩</strong>',
+            tip: '只要微软商店后台挂着共享号，你用自己号进 Xbox App 就能看到会员标志，直接下载即可。下载和游玩时无需再次登录共享号。',
+            links: [
+                { text: 'Xbox Game Pass 游戏库', url: 'https://www.xbox.com/zh-HK/xbox-game-pass/games', icon: 'fa-gamepad' }
+            ]
+        }],
+        warnings: [
+            '严禁在 Xbox App 内登录店铺共享号，否则会导致存档丢失或混淆，且无法恢复',
+            '若提示输入 PIN 码，是指你自己电脑的开机密码（Windows Hello / 开机PIN），而非账号密码',
+            '虚拟商品绑定后不支持退款',
+            '因使用外挂、违规言论或异地触发风控导致封号，店铺概不负责',
+            '如遇"需要登录"提示，检查 Microsoft Store 是否保持登录状态'
+        ]
+    }, {
+        id: 'ea-share',
+        title: 'EA Play 会员共享',
+        desc: '将店铺XGP账号与您的EA账号绑定，畅玩FIFA、战地等EA旗下游戏。需使用EA App。',
+        icon: 'fa-futbol',
+        badges: ['badge-ea', 'badge-pc'],
+        video: 'BV1ZK411Y71D',
+        doc: 'https://docs.qq.com/doc/DYmRhVmxBbHRGV1VE',
+        prereqs: [
+            '<strong>EA账号必须为纯净新号</strong>（从未绑定过Xbox）',
+            '建议使用注册满15天的老EA号以降低风控风险',
+            '全程必须开启加速器（加速"EA Play"或"微软商店"节点）',
+            '已安装 <strong>EA App</strong>（原Origin已停止服务）'
+        ],
+        prereqLinks: [
+            { text: '下载 EA App', url: 'https://www.ea.com/ea-app', icon: 'fa-download', color: 'border-red-500/30 text-red-300 bg-red-500/10' },
+            { text: '注册EA账号', url: 'https://help.ea.com/zh-hans/account/create-ea-account/', icon: 'fa-user-plus', color: 'border-red-500/30 text-red-300 bg-red-500/10' }
+        ],
+        steps: [{
+            title: '检查EA账号纯净度',
+            content: '打开 <strong>EA App</strong> 并登录您的 EA 账号。点击左上角头像 → <strong>设置</strong> → 查看 <strong>连接</strong> 或 <strong>账户</strong> 选项卡。<br><br>确认该账号<strong>从未绑定过 Xbox</strong>。如果看到 Xbox 图标旁已有绿色对钩或已连接状态，说明该号已绑定过，<strong>必须更换EA账号</strong>。',
+            tip: '建议使用全新注册的EA账号，或注册满15天以上的老号，新号绑定容易被EA风控系统拦截。',
+            warning: '若图标已有绿色对钩，说明该号已绑定过其他Xbox，请更换EA账号后再操作，否则会导致绑定失败。',
+            links: [
+                { text: '打开 EA App', url: 'eadesktop:', icon: 'fa-gamepad' }
+            ]
+        }, {
+            title: '开启加速器并进入绑定入口',
+            content: '全程保持加速器开启，选择 <strong>"EA Play"</strong>、<strong>"EA Desktop"</strong> 或 <strong>"微软商店"</strong> 节点。<br><br>在 EA App 主页，点击右下角的 <strong>"寻找好友"</strong> 或 <strong>"导入好友"</strong>（Import Friends）。在弹出的平台列表中，选择 <strong>Xbox</strong> 图标。',
+            tip: '如果页面加载缓慢或白屏，请切换加速器节点（推荐港服或美服节点）。',
+            links: [
+                { text: 'UU加速器', url: 'https://uu.163.com/', icon: 'fa-bolt' },
+                { text: '奇游加速器', url: 'https://www.qiyou.cn/', icon: 'fa-bolt' }
+            ]
+        }, {
+            title: '登录店铺Xbox共享账号',
+            content: '点击 Xbox 图标后，会弹出浏览器窗口或内置窗口，跳转至微软授权页面。<br><br>此时输入<strong>店铺提供的 Xbox 共享账号和密码</strong>。如果提示"保持登录"，建议选择"是"以避免后续掉线。',
+            tip: '如果浏览器自动登录了你自己的微软账号，请退出并使用共享账号登录。建议此步骤使用浏览器的无痕/隐私模式。',
+            warning: '此处登录的是店铺提供的共享号，不是你的个人微软号。'
+        }, {
+            title: '确认EA Play标志出现',
+            content: '授权完成后，返回 EA App 主页。观察你的头像旁是否出现了 <strong>EA Play</strong> 标志（通常是一个蓝色或金色的会员标识）。<br><br>如果出现标志，说明 XGPU 的 EA Play 权益已成功绑定到你的 EA 账号。',
+            tip: '绑定成功后，EA 游戏请直接在 EA App 内搜索并下载，不要通过 Xbox App 下载EA游戏。',
+            links: [
+                { text: 'EA Play 游戏库', url: 'https://www.ea.com/ea-play/games', icon: 'fa-list' }
+            ]
+        }, {
+            title: '激活育碧(Ubisoft)会员（如需要）',
+            content: '如需游玩 XGP 库中的育碧游戏（如《刺客信条》、《孤岛惊魂》等），请按以下步骤操作：<br><br>1. 浏览器打开 <a href="https://gamepass.ubisoft.com/zh-tw" target="_blank" class="text-blue-400 underline">https://gamepass.ubisoft.com/zh-tw</a><br>2. 登录您的<strong>个人育碧账号</strong><br>3. 按页面提示关联店铺提供的 Xbox 共享账号<br>4. 显示"已成功关联"即可',
+            tip: '此步骤仅针对育碧XGP游戏。如果不玩育碧游戏，可跳过此步骤。',
+            links: [
+                { text: '育碧XGP激活页面', url: 'https://gamepass.ubisoft.com/zh-tw', icon: 'fa-external-link-alt' }
+            ]
+        }, {
+            title: 'PC Xbox 家庭共享设置（玩非EA游戏）',
+            content: '完成EA绑定后，如需游玩其他非EA/非育碧的XGP游戏，请同时完成PC家庭共享设置：<br><br>1. 改区：电脑区域改为"香港特别行政区"<br>2. Xbox App：登录您自己的个人账号<br>3. 微软商店：登录店铺提供的 XGPU 共享账号<br>4. 若提示"账户不匹配"，选左侧【保持当前设置】',
+            tip: 'EA游戏通过EA App游玩，其他XGP游戏通过Xbox App游玩，两者互不冲突。',
+            links: [
+                { text: '查看PC共享教程', url: '#pc-home', icon: 'fa-desktop', internal: true }
+            ]
+        }],
+        warnings: [
+            '绑定后切勿解绑，否则会导致账号永久失效甚至封号',
+            'EA/育碧对 IP 波动敏感，绑定后务必开启官网二次验证 (2FA)',
+            '禁止外借账号，异地登录极易触发风控封号',
+            '因使用外挂、脚本或违规言论导致封号的，店铺概不负责',
+            '如不显会员，尝试切换加速器节点后重启EA App'
+        ]
+    }, {
+        id: 'riot-share',
+        title: '拳头(Riot)会员共享',
+        desc: '将XGP权益绑定到您的拳头账号，解锁Valorant全英雄、LOL皮肤等权益。',
+        icon: 'fa-shield-alt',
+        badges: ['badge-riot', 'badge-pc'],
+        video: 'BV1Ki4y16785',
+        doc: 'https://docs.qq.com/doc/DYm1jRkJXRmNrT3B6',
+        prereqs: [
+            '准备好您的个人拳头游戏主账号（Valorant/LOL等）',
+            '准备好店铺提供的已开通会员的微软(XGP)账号',
+            '全程开启加速器（加速"拳头官网"或"Valorant"节点，避免官网白屏）',
+            '建议使用 Edge 或 Chrome 浏览器'
+        ],
+        prereqLinks: [
+            { text: '拳头账号注册', url: 'https://signup.leagueoflegends.com/zh-hans/signup/index', icon: 'fa-user-plus', color: 'border-orange-500/30 text-orange-300 bg-orange-500/10' }
+        ],
+        steps: [{
+            title: '开启加速器并进入绑定页面',
+            content: '开启加速器，选择 <strong>"拳头官网"</strong> 或 <strong>"Valorant"</strong> 节点。使用 <strong>Edge</strong> 或 <strong>Chrome</strong> 浏览器（建议使用无痕/隐私模式，避免浏览器自动登录旧账号）。<br><br>访问官方绑定页面：<br><a href="https://account.riotgames.com/xbox-game-pass-welcome" target="_blank" class="text-blue-400 underline break-all font-mono bg-slate-800 px-2 py-1 rounded text-xs">https://account.riotgames.com/xbox-game-pass-welcome</a>',
+            tip: '官网直连容易白屏或加载失败，加速器必须全程开启。无痕模式可避免浏览器自动登录错误的微软账号。',
+            links: [
+                { text: '官方绑定页面', url: 'https://account.riotgames.com/xbox-game-pass-welcome', icon: 'fa-external-link-alt' }
+            ]
+        }, {
+            title: '登录你的拳头账号',
+            content: '在绑定页面，点击登录按钮，输入您自己的<strong>拳头账号密码</strong>进行登录。<br><br>如果开启了二次验证，请查收邮箱验证码并输入。',
+            tip: '此处必须登录你自己的拳头主账号，所有会员权益将发放到这个账号上。',
+            warning: '不要登录成其他小号，权益是与当前登录的拳头账号绑定的。'
+        }, {
+            title: '关联 XGP 账号（微软授权）',
+            content: '登录拳头账号后，页面会自动跳转至 <strong>微软授权界面</strong>。<br><br>此时输入<strong>店铺提供的 XGP 账号和密码</strong>。一路点击 <strong>"同意"</strong>、<strong>"继续"</strong> 或 <strong>"Accept"</strong>，直到完成授权流程。',
+            tip: '如果微软页面提示"保持登录状态"，建议选择"是"。如果自动跳转到了你自己的微软账号，请退出并重新使用共享号登录。',
+            warning: '此处授权的是店铺提供的共享号，不是你的个人微软号。'
+        }, {
+            title: '确认绑定成功',
+            content: '授权完成后，页面会跳转回拳头官网，显示 <strong>"You\'re good to go!"</strong> 或 <strong>"一切就绪！"</strong> 的提示。<br><br>这代表绑定成功。此时打开 Valorant 或英雄联盟，即可看到 XGP 提供的全英雄解锁等权益。',
+            tip: '绑定成功后，会员权益可能需要几分钟同步到游戏客户端，建议重启游戏查看。',
+            links: [
+                { text: '拳头账户管理页', url: 'https://account.riotgames.com', icon: 'fa-user-cog' }
+            ]
+        }, {
+            title: '开启双重验证 2FA（强烈建议）',
+            content: '绑定后账号价值提升，建议立即开启双重验证保护账号安全：<br><br>1. 访问 <a href="https://account.riotgames.com" target="_blank" class="text-blue-400 underline">https://account.riotgames.com</a><br>2. 点击左侧 <strong>"双重身份验证"</strong> (Two-Factor Authentication)<br>3. 点击 <strong>"启用"</strong> (Enable)<br>4. 进入注册邮箱查收 6 位验证码并填入<br>5. 显示<strong>"已启用"</strong>即完成',
+            tip: '开启2FA后，即使密码泄露，他人也无法登录你的账号，安全等级大幅提升。',
+            warning: '强烈建议完成此步骤！共享账号存在异地登录风险，2FA是保护你个人拳头账号的最佳手段。',
+            links: [
+                { text: '拳头账户安全设置', url: 'https://account.riotgames.com/#security', icon: 'fa-lock' }
+            ]
+        }],
+        warnings: [
+            '若提示已绑定其他 Xbox，请在官网 [Connected Accounts] 中先断开旧连接，再重新操作',
+            '会员到期后，按此流程更换新XGP账号即可重新绑定',
+            '因开挂、异地登录导致的封号，店铺概不负责',
+            '请勿将店铺共享号用于登录拳头客户端，只需在网页授权即可'
+        ]
+    }, {
+        id: 'activision-share',
+        title: '动视(CoD)绑定 XGP',
+        desc: '将XGP账号与您的动视账号关联，畅玩使命召唤系列。注意：绑定后12个月内无法解绑！',
+        icon: 'fa-crosshairs',
+        badges: ['badge-activision', 'badge-pc'],
+        video: null,
+        doc: 'https://docs.qq.com/doc/DYmloamZ3Z3ZVYmlQ',
+        prereqs: [
+            '一个动视账号（自己的，未绑定过Xbox或确认可解绑）',
+            '店铺提供的 Xbox 共享账号',
+            '加速器（可以加速动视官网）',
+            '浏览器必须使用无痕/隐私模式'
+        ],
+        prereqLinks: [
+            { text: '动视官网', url: 'https://www.activision.com', icon: 'fa-globe', color: 'border-yellow-500/30 text-yellow-300 bg-yellow-500/10' }
+        ],
+        steps: [{
+            title: '开启无痕模式并访问动视官网',
+            content: '为避免浏览器自动登录旧账号导致出错，<strong>必须使用"无痕/隐私模式"</strong>打开浏览器（Edge 按 Ctrl+Shift+N，Chrome 按 Ctrl+Shift+N）。<br><br>在无痕窗口打开：<br><a href="https://s.activision.com" target="_blank" class="text-blue-400 underline break-all font-mono bg-slate-800 px-2 py-1 rounded text-xs">https://s.activision.com</a>',
+            tip: '这是最关键的一步！如果不使用无痕模式，浏览器可能会自动登录你之前的微软账号，导致绑定错误。',
+            warning: '不使用无痕模式极易因自动登录导致绑定到错误的微软账号，且12个月内无法更改！'
+        }, {
+            title: '登录你的动视账号',
+            content: '在动视官网点击右上角 <strong>[LOGIN]</strong>，输入你自己的<strong>动视账号和密码</strong>完成登录。<br><br>如果开启了二次验证，请完成验证步骤。',
+            tip: '确保登录的是你自己的动视主账号，所有游戏进度（等级、武器、战绩）都保存在这个账号上。',
+            links: [
+                { text: '动视登录页面', url: 'https://s.activision.com/activision/login', icon: 'fa-sign-in-alt' }
+            ]
+        }, {
+            title: '进入账号关联页面',
+            content: '登录成功后，点击右上角 <strong>[Profile]</strong>（档案/个人资料），在下拉菜单中选择 <strong>[Account Linking]</strong>（账号关联）。<br><br>页面会显示当前账号已关联的所有平台（如 PlayStation、Steam、Battle.net 等）。',
+            tip: '如果页面显示为中文，对应菜单为"档案" → "账号关联"。'
+        }, {
+            title: '选择关联 Xbox Live',
+            content: '在关联平台列表中，找到 <strong>Xbox Live</strong> 或 <strong>Xbox Network</strong> 选项，点击 <strong>[Link Account]</strong>（关联账号）按钮。<br><br>如果此处显示"已关联"且不是你的共享号，说明该动视号已绑定过其他Xbox，需要先解绑（但12个月内只能解绑一次）。',
+            tip: '如果显示已关联其他Xbox，且该绑定是在12个月内完成的，你将无法更换绑定。'
+        }, {
+            title: '登录店铺Xbox共享号完成授权',
+            content: '点击关联后，页面会跳转至微软授权界面。此时输入<strong>店铺提供的 Xbox 账号密码</strong>，按提示完成授权。<br><br>授权成功后，动视页面会显示 Xbox Live 状态为 <strong>"Connected"</strong>（已连接）。',
+            warning: '此处登录的是店铺提供的共享号。绑定成功后，12个月内无法解绑或换绑到其他Xbox账号！',
+            links: [
+                { text: '动视账号关联帮助', url: 'https://support.activision.com/zh-cn/articles/account-linking', icon: 'fa-question-circle' }
+            ]
+        }, {
+            title: 'PC Xbox 家庭共享与游戏下载',
+            content: '完成动视绑定后，还需要设置PC共享才能下载游戏：<br><br>1. 改区：电脑【设置】→【时间和语言】→【区域】改为"香港特别行政区"<br>2. Xbox App：登录您自己的个人账号<br>3. 微软商店：登录店铺提供的 XGPU 共享账号<br>4. 关键弹窗：若提示"账户不匹配"，必须选择左侧【保持当前设置】<br>5. 在 Xbox App 或微软商店搜索使命召唤并下载',
+            tip: 'Xbox App 如果下载不了，尝试直接去 Microsoft Store 搜索下载。',
+            links: [
+                { text: '打开系统设置', url: 'ms-settings:regionlanguage', icon: 'fa-windows' },
+                { text: '打开 Xbox App', url: 'xbox:', icon: 'fa-xbox' }
+            ]
+        }],
+        warnings: [
+            '严禁在 Xbox App 内登录店铺共享号，否则会导致存档丢失或混淆',
+            '动视与 Xbox 账号绑定后，12个月内无法解绑或换绑！请务必确认后再操作',
+            '提示输入 PIN 码时，是指你自己电脑的开机密码',
+            '虚拟商品绑定后不支持退款',
+            '因使用外挂、违规言论或异地触发风控导致封号，店铺概不负责'
+        ]
+    }, {
+        id: 'blizzard-share',
+        title: '暴雪战网关联 XGP',
+        desc: '将XGP会员权益绑定至您的暴雪战网账号，畅玩暗黑破坏神、守望先锋等。注意：365天冷却期！',
+        icon: 'fa-snowflake',
+        badges: ['badge-blizzard', 'badge-pc'],
+        video: null,
+        doc: 'https://docs.qq.com/doc/DYmNHdEZaQUdYYXda',
+        prereqs: [
+            '准备好自己的战网账号（未绑定Xbox或已解绑超过365天）',
+            '准备好店铺提供的 Xbox 共享账号',
+            '全程开启加速器（加速"暴雪战网"或"Battle.net"）',
+            '浏览器必须使用无痕/隐私模式'
+        ],
+        prereqLinks: [
+            { text: '战网官网', url: 'https://www.blizzard.com/zh-tw/', icon: 'fa-globe', color: 'border-sky-500/30 text-sky-300 bg-sky-500/10' }
+        ],
+        steps: [{
+            title: '开启加速器与无痕模式',
+            content: '全程加速<strong>"暴雪战网"</strong>或<strong>"Battle.net"</strong>，否则页面可能无法加载或连接超时。<br><br>浏览器打开<strong>无痕/隐私模式</strong>（Edge: Ctrl+Shift+N / Chrome: Ctrl+Shift+N），避免自动登录错误的微软账号。',
+            tip: '战网官网在国内访问不稳定，加速器必须全程保持开启。',
+            warning: '不使用无痕模式可能导致绑定到错误的微软账号，且战网绑定有365天冷却期，操作前务必确认！'
+        }, {
+            title: '访问战网连接页面',
+            content: '在无痕窗口访问战网账号连接页面：<br><a href="https://account.battle.net/connections" target="_blank" class="text-blue-400 underline break-all font-mono bg-slate-800 px-2 py-1 rounded text-xs">https://account.battle.net/connections</a><br><br>登录你自己的<strong>战网账号</strong>。',
+            tip: '确保登录的是你自己的战网主账号。如果开启了安全令或二次验证，请完成验证。',
+            links: [
+                { text: '战网连接管理页', url: 'https://account.battle.net/connections', icon: 'fa-link' }
+            ]
+        }, {
+            title: '连接 Xbox 网络',
+            content: '在【连接】列表中找到 <strong>Xbox 网络</strong>（Xbox Network），点击旁边的 <strong>【+ 连接】</strong> 按钮。<br><br>如果显示"已连接"且不是你当前的共享号，说明该战网号已绑定过其他Xbox。',
+            tip: '战网与Xbox的绑定关系会明确显示在此处，操作前请仔细核对当前状态。'
+        }, {
+            title: '登录店铺XGP账号完成绑定',
+            content: '点击连接后，页面会跳转至微软授权界面。输入<strong>店铺提供的 Xbox 账号密码</strong>，按提示一路点击"同意"、"继续"完成授权。<br><br>授权成功后，战网页面 Xbox 网络旁会显示 <strong>"已连接"</strong>。',
+            warning: '战网与 Xbox 绑定后，365天内无法更改或解绑。请务必确认账号无误后再操作，店铺不因冷却期问题退款！'
+        }, {
+            title: 'PC Xbox 家庭共享设置',
+            content: '完成战网绑定后，如需下载游玩 XGP 中的暴雪游戏，请完成PC共享设置：<br><br>1. 改区：电脑【设置】→【时间和语言】→【区域】改为"香港特别行政区"<br>2. Xbox App：登录您自己的个人账号<br>3. 微软商店：登录店铺提供的 XGPU 共享账号<br>4. 关键弹窗：若提示"账户不匹配"，必须选择左侧【保持当前设置】<br>5. 在 Xbox App 中搜索暴雪游戏下载',
+            tip: '部分暴雪游戏可能需要通过战网客户端下载，Xbox App仅提供下载入口。',
+            links: [
+                { text: '打开系统设置', url: 'ms-settings:regionlanguage', icon: 'fa-windows' },
+                { text: '下载战网客户端', url: 'https://www.blizzard.com/zh-tw/download/', icon: 'fa-download' }
+            ]
+        }],
+        warnings: [
+            '365天冷却期：战网与 Xbox 绑定后，一年内无法更改或解绑',
+            '严禁在 Xbox App 直接登录店铺账号！必须按"双端登录"操作，否则游戏进度会被覆盖或丢失',
+            '禁止使用外挂、脚本。因个人违规导致封号的，店铺概不负责',
+            'PIN 码是指你电脑的开机密码，而非账号密码',
+            '绑定前请再三确认战网账号和Xbox共享号无误，一旦绑定无法中途更换'
+        ]
+    }, {
+        id: 'console-login',
+        title: '主机共享 (登录位)',
+        desc: '适用于Xbox主机，通过保持商家账号后台在线来共享游戏库。成本最低，但需保持联网且可能排队。',
+        icon: 'fa-xbox',
+        badges: ['badge-console'],
+        video: null,
+        doc: 'https://docs.qq.com/doc/DYnZEc0RmbmFzRmxn',
+        prereqs: [
+            'Xbox主机（Xbox One / Xbox Series X|S）',
+            '主机已联网，建议开启加速器（港服节点）',
+            '国行主机须先完成"出国"操作',
+            '手柄和商家提供的账号密码'
+        ],
+        prereqLinks: [
+            { text: '主机出国教程', url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=064771797914', icon: 'fa-plane', color: 'border-purple-500/30 text-purple-300 bg-purple-500/10' },
+            { text: '主机加速教程', url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=296d71798307', icon: 'fa-bolt', color: 'border-purple-500/30 text-purple-300 bg-purple-500/10' }
+        ],
+        steps: [{
+            title: '添加商家账号到主机',
+            content: '按手柄上的 <strong>Xbox键</strong>（西瓜键）打开导航菜单。<br><br>依次选择：<strong>【档案与系统】</strong> → <strong>【添加或切换】</strong> → <strong>【添加新项】</strong>。<br><br>输入商家提供的账号和密码。如果要求验证码，请联系客服获取。',
+            tip: '国行主机如果看不到"添加新项"，请先完成"出国"操作（解锁外服）。',
+            links: [
+                { text: '主机出国图文教程', url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=064771797914', icon: 'fa-book' }
+            ]
+        }, {
+            title: '配置引导（关键安全设置）',
+            content: '登录过程中会出现多个配置页面，请<strong>严格按照以下选择</strong>：<br><br>• <strong>登录和安全偏好</strong>：必须选 <strong>【无障碍】</strong><br>• <strong>设置为常用主机 (Home)</strong>：务必选 <strong>【不】</strong> 或 <strong>【以后再说】</strong><br>• 其他隐私/数据选项：建议选择"限制"或"否"',
+            tip: '选择"无障碍"是为了方便后续快速切换账号。选择"不"设为常用主机是登录位模式的核心要求。',
+            warning: '擅自设为常用主机会导致账号被锁、被微软风控，后果自负！登录位严禁设为Home。'
+        }, {
+            title: '等待加载并切换个人账号',
+            content: '等待商家账号完全加载出主界面（看到桌面和图标）。<br><br>再次按 <strong>Xbox键</strong> → <strong>【档案与系统】</strong> → <strong>【添加或切换】</strong> → 选择<strong>您的个人账号</strong>。<br><br>此时商家账号会在后台保持运行，你的个人账号成为当前活动账号。',
+            tip: '游玩全程请保持商家账号在线，不要手动注销商家账号，否则游戏库会消失。'
+        }, {
+            title: '下载并启动游戏',
+            content: '在你的个人账号下，进入 <strong>"我的游戏和应用"</strong> → <strong>"完整的库"</strong> → <strong>"Xbox Game Pass"</strong>。<br><br>浏览游戏库，选择想玩的游戏进行下载或启动（如果已安装）。',
+            tip: '只要是用您自己的账号游玩，存档和成就均保存在您个人名下，与商家账号无关。',
+            warning: '如果提示"在另一处游玩"，说明有其他玩家正在使用此共享号。请稍后再试或联系客服，强行顶号易触发风控锁号！'
+        }, {
+            title: '掉线与排队处理',
+            content: '如果遇到掉线或提示 <strong>"延展游戏时间"</strong>，说明商家账号被挤掉或会话过期。<br><br>处理方法：<br>1. 按 Xbox键 → 切换回商家账号<br>2. 重新登录商家账号（可能需要再次输入密码）<br>3. 登录成功后，再切换回你的个人账号<br>4. 继续游戏',
+            tip: '登录位在高峰时段（晚上8-11点）容易遇到排队或挤号，建议错峰游玩或升级Home位。'
+        }],
+        warnings: [
+            '严禁强行挤号：若提示"在另一处游玩"，说明有玩家正在使用。强行顶号易触发风控锁号',
+            '游玩全程请保持商家账号在线，请勿注销商家账号',
+            '登录位主要共享游戏库，联机权益（金会员/Xbox Live Gold）通常无法共享，建议视为单机版使用',
+            '若需独享权限、离线可玩且不排队，请联系客服补差价升级 【Home位】',
+            '提示"延展游戏时间"时，只需重新登录商家账号再切回自己账号即可'
+        ]
+    }, {
+        id: 'console-home',
+        title: '主机共享 (Home位)',
+        desc: '将商家账号设为主机常用账号，权限绑定硬件。支持离线游玩，无需保持商家账号在线，体验最佳。',
+        icon: 'fa-home',
+        badges: ['badge-console'],
+        video: null,
+        doc: 'https://docs.qq.com/doc/DYnRPamtNaERqaU5v',
+        prereqs: [
+            'Xbox主机（Xbox One / Xbox Series X|S）',
+            '主机已开启加速器（推荐"港服"节点）',
+            '国行主机须先完成"出国"操作',
+            '建议将主机位置设为"香港特别行政区"'
+        ],
+        prereqLinks: [
+            { text: '主机出国教程', url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=064771797914', icon: 'fa-plane', color: 'border-purple-500/30 text-purple-300 bg-purple-500/10' },
+            { text: '主机加速教程', url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=296d71798307', icon: 'fa-bolt', color: 'border-purple-500/30 text-purple-300 bg-purple-500/10' }
+        ],
+        steps: [{
+            title: '添加商家账号',
+            content: '按手柄 <strong>Xbox键</strong>，滑动至最右侧的 <strong>"档案与系统"</strong>。<br><br>选择 <strong>【添加或切换】</strong> → <strong>【添加新项】</strong>（<strong>切勿选择"访客"</strong>）。<br><br>输入商家提供的账号密码。如需验证码请联系客服。',
+            tip: '选择"添加新项"而非访客，访客账号无法绑定Home权限。',
+            links: [
+                { text: '主机出国图文教程', url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=064771797914', icon: 'fa-book' }
+            ]
+        }, {
+            title: '快速跳过配置引导',
+            content: '登录过程中会依次出现多个配置页面，按以下方式快速跳过：<br><br>• <strong>数据使用 / 发布者共享</strong> —— 点击 <strong>下一页</strong><br>• <strong>提高体验 / 个性化广告</strong> —— 选择 <strong>不，谢谢</strong><br>• <strong>登录偏好</strong> —— 选择 <strong>【无障碍】</strong>（核心：方便后续操作）<br>• <strong>关联手柄 / Kinect</strong> —— 选择 <strong>跳过此步骤</strong>',
+            tip: '按此选择可最快完成配置，避免不必要的隐私授权。'
+        }, {
+            title: '设置"常用主机"（核心步骤）',
+            content: '登录商家账号后，如果系统没有自动询问，请手动设置：<br><br>1. 确保当前处于商家账号下<br>2. 进入 <strong>【设置】</strong> → <strong>【常规】</strong> → <strong>【个性化】</strong><br>3. 进入 <strong>【我的常用 Xbox】</strong>（My home Xbox）<br>4. 勾选 <strong>【设置为我的常用 Xbox】</strong><br>5. 确认状态显示为 <strong>"这是你的常用Xbox"</strong>',
+            tip: '这是Home位最关键的一步。设置成功后，该主机的硬件ID会与商家账号绑定，即使删除账号也能保留权限。',
+            warning: '一台主机一年内只能更换3次常用主机设置，请谨慎操作。'
+        }, {
+            title: '删除商家账号（必做）',
+            content: 'Home权限绑定成功后，必须删除商家账号以避免冲突：<br><br>1. 进入 <strong>【设置】</strong> → <strong>【账户】</strong> → <strong>【删除账户】</strong><br>2. 在列表中选中<strong>商家账号</strong><br>3. 确认删除<br><br>删除后，商家账号将不再显示在登录列表中。',
+            tip: 'Home权限已经绑定到这台主机的硬件上，删除账号不会影响游戏库访问权限。删除是为了防止他人误操作或账号冲突。',
+            warning: '删除的是本地账号数据，不会解绑Home权限。请放心操作。'
+        }, {
+            title: '切换个人账号并开始游戏',
+            content: '删除商家账号后，切换回<strong>你自己的个人账号</strong>。<br><br>进入 <strong>"我的游戏和应用"</strong> → <strong>"完整的库"</strong> → <strong>"Xbox Game Pass"</strong>，即可看到完整的游戏库并进行下载。<br><br>Home位设置完成后，<strong>即使离线也能游玩</strong>已下载的游戏。',
+            tip: 'Home位模式下，你自己的账号是主账号，存档、成就、好友都在你自己名下。游戏库通过硬件继承自商家账号。',
+            links: [
+                { text: 'Xbox Game Pass 游戏库', url: 'https://www.xbox.com/zh-HK/xbox-game-pass/games', icon: 'fa-gamepad' }
+            ]
+        }],
+        warnings: [
+            'Home共享主要保障游戏库下载，在线联机（金会员/Xbox Live Gold）权益可能无法共享',
+            '库未显示时，请检查加速器、重启主机或确认区域为非国行',
+            '删除商家账号后权限依然保留，无需担心',
+            '一台主机一年内只能更改3次常用主机设置',
+            '如需更换绑定的新商家号，必须等满一年或更换主机硬件'
+        ]
+    }, {
+        id: 'cloud-gaming',
+        title: 'Xbox 云游戏 (Cloud Gaming)',
+        desc: '无需下载，手机/平板/电脑通过云端服务器直玩3A大作。对网络要求极高，适合轻度体验。',
+        icon: 'fa-cloud',
+        badges: ['badge-cloud'],
+        video: null,
+        doc: 'https://docs.qq.com/doc/DYkpNUGZQRXVxcFpW',
+        prereqs: [
+            '支持设备：iPhone、iPad、安卓手机/平板、PC电脑',
+            '必须使用加速器（推荐 UU、奇游等，选择"Xbox云游戏"节点）',
+            '稳定的网络环境（建议 5G WiFi 或有线网络，带宽≥20Mbps）',
+            '蓝牙手柄（绝大多数游戏需要）'
+        ],
+        prereqLinks: [
+            { text: 'UU加速器', url: 'https://uu.163.com/', icon: 'fa-bolt', color: 'border-green-500/30 text-green-300 bg-green-500/10' },
+            { text: 'Xbox云游戏官网', url: 'https://www.xbox.com/play', icon: 'fa-cloud', color: 'border-sky-500/30 text-sky-300 bg-sky-500/10' }
+        ],
+        steps: [{
+            title: '网络环境自测（极其重要）',
+            content: '在正式游玩前，<strong>必须先使用【临时体验账号】进行网络测试</strong>：<br><br>• <strong>流畅无卡顿</strong>：联系客服换取【正式游玩账号】（你的存档将建立在此号上）<br>• <strong>卡顿、延迟高或频繁断连</strong>：尝试更换加速节点（推荐日/韩/港服）或升级网络；若仍无法解决，<strong>请勿领取正式号</strong>',
+            tip: '云游戏对网络要求极高，画面实时从微软服务器传过来。如果测试账号都卡顿，正式账号也一样，请先解决网络问题。',
+            warning: '未测试直接领取正式号后，若因网络问题无法游玩，店铺不支持以此理由退款或换号。'
+        }, {
+            title: '苹果 iOS 设备设置（iPhone / iPad）',
+            content: '1. 开启加速器，选择 <strong>"Xbox 云游戏"</strong> 或 <strong>"Xbox Game Pass"</strong> 节点<br>2. 使用 <strong>Safari 浏览器</strong> 打开云游戏官网：<br><a href="https://www.xbox.com/play" target="_blank" class="text-blue-400 underline break-all font-mono bg-slate-800 px-2 py-1 rounded text-xs">https://www.xbox.com/play</a><br>3. 点击浏览器底部 <strong>【分享】</strong> 图标（方框带箭头）<br>4. 选择 <strong>【添加到主屏幕】</strong><br>5. 从桌面打开新增的 <strong>【Cloud Gaming】</strong> 图标，登录正式账号即可',
+            tip: '必须添加到主屏幕！iOS系统限制，只有添加到主屏幕的PWA应用才能全屏游玩并支持手柄。',
+            warning: '不要使用Chrome或其他浏览器，iOS上只有Safari支持此功能。',
+            links: [
+                { text: 'Xbox云游戏官网', url: 'https://www.xbox.com/play', icon: 'fa-external-link-alt' }
+            ]
+        }, {
+            title: '安卓 Android 设备设置',
+            content: '安卓有两种方式，推荐App模式：<br><br><strong>方式一：App 模式（推荐）</strong><br>1. 开启加速器"Xbox Game Pass"节点<br>2. 安装 <strong>Xbox Game Pass App</strong>（注意不是 Xbox App）<br>3. 打开App登录正式账号，点击带"云"图标的游戏<br><br><strong>方式二：浏览器模式</strong><br>1. 使用 Chrome 或 Edge 访问 <a href="https://www.xbox.com/play" target="_blank" class="text-blue-400 underline">xbox.com/play</a><br>2. 登录账号后同样可玩',
+            tip: 'Xbox Game Pass App 与 Xbox App 是两个不同的应用。Xbox Game Pass App 才是支持云游戏的正确应用。',
+            links: [
+                { text: 'Google Play下载', url: 'https://play.google.com/store/apps/details?id=com.gamepass', icon: 'fa-google-play' }
+            ]
+        }, {
+            title: 'PC 电脑浏览器游玩',
+            content: 'PC上同样可以通过浏览器玩云游戏：<br><br>1. 开启加速器"Xbox云游戏"节点<br>2. 使用 <strong>Edge 或 Chrome</strong> 浏览器访问 <a href="https://www.xbox.com/play" target="_blank" class="text-blue-400 underline">xbox.com/play</a><br>3. 登录店铺提供的正式账号<br>4. 选择带云图标的游戏点击游玩',
+            tip: 'PC云游戏不需要下载几十GB的游戏文件，即点即玩，适合硬盘空间不足的用户。',
+            links: [
+                { text: 'Xbox云游戏官网', url: 'https://www.xbox.com/play', icon: 'fa-desktop' }
+            ]
+        }, {
+            title: '手柄连接与游戏操作',
+            content: '云游戏绝大多数游戏<strong>必须连接蓝牙手柄</strong>才能游玩。<br><br>• <strong>支持的手柄</strong>：Xbox 手柄（最佳）、PS4/PS5 手柄、部分第三方MFi手柄<br>• <strong>触屏游戏</strong>：只有带"小手"或"触屏"标识的游戏支持直接触屏操作，数量较少<br><br>连接手柄后，在云游戏界面按下按键即可自动识别。',
+            tip: 'Xbox Series X|S 手柄支持蓝牙直连手机/iPad。连接方法：长按西瓜键直到闪烁，在手机蓝牙设置中配对。',
+            links: [
+                { text: 'Xbox手柄支持页面', url: 'https://support.xbox.com/zh-HK/help/hardware-network/controller/connect-xbox-wireless-controller', icon: 'fa-gamepad' }
+            ]
+        }],
+        warnings: [
+            '绝大多数游戏需连接蓝牙手柄；仅部分带"小手"标识的游戏支持触屏',
+            '画面模糊或延迟高多为网络带宽不足，建议切换加速节点（日/韩/港），或改用 5G WiFi / 有线网络',
+            '热门时段（晚上）排队属微软服务器正常负载，建议错峰游玩',
+            '存档保存在店铺提供的正式账号中，不与个人号通用，请妥善保管账号信息',
+            '云游戏账号不要频繁切换设备登录，易触发微软风控'
+        ]
+    }];
+
+    const platformTabs = [
+        { id: 'pc', title: 'PC端', subtitle: 'Windows 10/11', icon: 'fa-laptop', target: 'pc-home' },
+        { id: 'console', title: '主机端', subtitle: 'Xbox Series X/S', icon: 'fa-gamepad', target: 'console-login' },
+        { id: 'cloud', title: '云游戏', subtitle: '手机/平板/电脑', icon: 'fa-cloud', target: 'cloud-gaming' }
+    ];
+
+    const homeCardMeta = {
+        'pc-home': {
+            badge: '核心基础',
+            badgeClass: 'core',
+            icon: '🎯',
+            title: '第一方家庭共享（基础）',
+            desc: '玩微软第一方游戏 & 非EA/育碧游戏的基础设置。所有PC用户必看。'
+        },
+        'ea-share': {
+            badge: 'EA PLAY',
+            badgeClass: 'ea',
+            icon: '🔥',
+            title: 'EA会员共享',
+            desc: '玩EA游戏（FIFA、战地等）+ 育碧游戏激活。需先完成基础共享设置。',
+            steps: 7
+        },
+        'riot-share': {
+            badge: 'RIOT',
+            badgeClass: 'riot',
+            icon: '⚔️',
+            title: '拳头会员共享',
+            desc: '绑定XGP到拳头账号，畅玩Valorant等拳头游戏特权。'
+        },
+        'activision-share': {
+            badge: 'ACTIVISION',
+            badgeClass: 'activision',
+            icon: '🎯',
+            title: '动视(CoD) 绑定',
+            desc: '绑定XGP玩使命召唤系列。注意12个月冷却期。'
+        },
+        'blizzard-share': {
+            badge: 'BLIZZARD',
+            badgeClass: 'blizzard',
+            icon: '❄️',
+            title: '暴雪战网关联',
+            desc: '绑定XGP到战网，畅享暗黑破坏神等暴雪游戏。365天冷却期。'
+        },
+        'console-login': {
+            badge: '登录位',
+            badgeClass: 'console',
+            icon: '🎮',
+            title: '主机共享（登录位）',
+            desc: '通过商家账号后台在线共享游戏库，适合联网主机使用。'
+        },
+        'console-home': {
+            badge: 'HOME位',
+            badgeClass: 'console',
+            icon: '🏠',
+            title: '主机共享（Home位）',
+            desc: '将权限绑定到主机硬件，支持离线游玩，体验更稳定。'
+        },
+        'cloud-gaming': {
+            badge: 'CLOUD',
+            badgeClass: 'cloud',
+            icon: '☁️',
+            title: 'Xbox 云游戏',
+            desc: '手机、平板、电脑通过云端直玩，对网络质量要求较高。'
+        }
+    };
+
+    let currentTutorial = null;
+    let currentStep = 0;
+    let currentPlatform = 'pc';
+
+    function init() {
+        renderHome();
+        renderNav();
+
+        const hashId = decodeURIComponent(window.location.hash.replace('#', ''));
+        if (hashId && tutorials.some(t => t.id === hashId)) {
+            loadTutorial(hashId, false);
+        }
+    }
+
+    function renderNav() {
+        const nav = document.getElementById('sidebar-nav');
+        const mobileNav = document.getElementById('mobile-nav-menu');
+
+        const items = tutorials.map(t => `
+                <button onclick="loadTutorial('${t.id}')" class="nav-item w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-400 hover:text-white flex items-center space-x-3 mb-0.5 ${currentTutorial?.id === t.id ? 'active text-white' : ''}">
+                    <i class="fas ${t.icon} w-5 text-center ${currentTutorial?.id === t.id ? 'text-green-400' : 'text-slate-600'}"></i>
+                    <span class="truncate">${t.title}</span>
+                </button>
+            `).join('');
+
+        if (nav) nav.innerHTML = items;
+        if (mobileNav) mobileNav.innerHTML = items;
+    }
+
+    function getTutorialPlatform(tutorial) {
+        if (tutorial.badges.includes('badge-cloud')) return 'cloud';
+        if (tutorial.badges.includes('badge-console')) return 'console';
+        return 'pc';
+    }
+
+    function filterPlatform(platform) {
+        currentPlatform = platform;
+        renderHome();
+    }
+
+    function renderHome() {
+        const tabs = document.getElementById('platform-tabs');
+        const container = document.getElementById('tutorial-cards');
+        if (!tabs || !container) return;
+
+        tabs.innerHTML = platformTabs.map(platform => `
+                <button type="button" onclick="filterPlatform('${platform.id}')" aria-pressed="${currentPlatform === platform.id}" class="platform-card ${currentPlatform === platform.id ? 'active' : ''}">
+                    <i class="fas ${platform.icon}"></i>
+                    <span class="platform-title">${platform.title}</span>
+                    <span class="platform-subtitle">${platform.subtitle}</span>
+                </button>
+            `).join('');
+
+        container.innerHTML = tutorials
+            .filter(t => getTutorialPlatform(t) === currentPlatform)
+            .map(t => {
+                const meta = homeCardMeta[t.id] || {
+                    badge: getBadgeText(t.badges[0]),
+                    badgeClass: getTutorialPlatform(t),
+                    icon: '🎮',
+                    title: t.title,
+                    desc: t.desc
+                };
+                const stepCount = t.steps.length;
+
+                return `
+                        <a href="#${t.id}" onclick="event.preventDefault(); loadTutorial('${t.id}')" class="home-card">
+                            <span class="home-card-badge ${meta.badgeClass}">${meta.badge}</span>
+                            <span class="home-card-title">
+                                <span class="home-card-icon">${meta.icon}</span>
+                                <span>${t.title}</span>
+                            </span>
+                            <p class="home-card-desc">${t.desc}</p>
+                            <span class="home-card-steps"><strong>${stepCount}</strong>个步骤</span>
+                        </a>
+                    `;
+            }).join('');
+    }
+
+    function getBadgeText(badge) {
+        const map = {
+            'badge-pc': 'PC端',
+            'badge-console': '主机端',
+            'badge-cloud': '云游戏',
+            'badge-ea': 'EA Play',
+            'badge-ubisoft': '育碧',
+            'badge-riot': '拳头',
+            'badge-activision': '动视',
+            'badge-blizzard': '暴雪'
+        };
+        return map[badge] || '';
+    }
+
+    function loadTutorial(id, pushHistory = true) {
+        currentTutorial = tutorials.find(t => t.id === id);
+        if (!currentTutorial) return;
+        currentStep = 0;
+        currentPlatform = getTutorialPlatform(currentTutorial);
+
+        if (pushHistory && window.location.hash !== `#${id}`) {
+            history.pushState(null, '', `#${id}`);
+        }
+
+        document.getElementById('view-home').classList.add('hidden-section');
+        document.getElementById('view-tutorial').classList.remove('hidden-section');
+
+        document.getElementById('tutorial-title').textContent = currentTutorial.title;
+        document.getElementById('tutorial-desc').textContent = currentTutorial.desc;
+        document.getElementById('tutorial-icon').innerHTML = `<i class="fas ${currentTutorial.icon} text-green-400"></i>`;
+
+        document.getElementById('tutorial-badges').innerHTML = currentTutorial.badges.map(b =>
+            `<span class="platform-badge ${b}">${getBadgeText(b)}</span>`
+        ).join('');
+
+        let resourcesHtml = '';
+        if (currentTutorial.doc) {
+            resourcesHtml += `
+                    <a href="${currentTutorial.doc}" target="_blank" class="link-chip border-slate-600 text-slate-300 bg-slate-800/50 hover:bg-slate-700 hover:text-white hover:border-slate-500">
+                        <i class="fas fa-file-alt text-blue-400"></i>
+                        <span>腾讯文档图解</span>
+                    </a>
+                `;
+        }
+        if (currentTutorial.video) {
+            resourcesHtml += `
+                    <a href="https://www.bilibili.com/video/${currentTutorial.video}" target="_blank" class="link-chip border-slate-600 text-slate-300 bg-slate-800/50 hover:bg-slate-700 hover:text-white hover:border-slate-500">
+                        <i class="fab fa-bilibili text-pink-400"></i>
+                        <span>B站视频教程</span>
+                    </a>
+                `;
+        }
+        resourcesHtml += `
+                <a href="https://qm.qq.com/q/Z74P8qbXwe" target="_blank" rel="noopener" class="link-chip border-blue-500/30 text-blue-300 bg-blue-500/10 hover:bg-blue-500/20">
+                    <i class="fab fa-qq text-blue-400"></i>
+                    <span>交流群：768230613</span>
+                </a>
+            `;
+        document.getElementById('tutorial-resources').innerHTML = resourcesHtml;
+
+        const prereqHtml = currentTutorial.prereqs ? `
+                <div class="tip-box rounded-2xl p-6 mb-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center mr-3">
+                            <i class="fas fa-clipboard-check text-blue-400"></i>
+                        </div>
+                        <h4 class="font-bold text-blue-400">前置准备清单</h4>
+                    </div>
+                    <ul class="space-y-3 mb-4">
+                        ${currentTutorial.prereqs.map(p => `
+                            <li class="flex items-start text-sm text-slate-300 leading-relaxed">
+                                <i class="fas fa-check-circle text-blue-400 mt-0.5 mr-3 flex-shrink-0 text-xs"></i>
+                                <span>${p}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    ${currentTutorial.prereqLinks ? `
+                        <div class="flex flex-wrap pt-3 border-t border-blue-500/20">
+                            ${currentTutorial.prereqLinks.map(l => `
+                                <a href="${l.url}" target="_blank" class="link-chip ${l.color} hover:brightness-125">
+                                    <i class="fas ${l.icon}"></i>
+                                    <span>${l.text}</span>
+                                </a>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            ` : '';
+        document.getElementById('tutorial-prereqs').innerHTML = prereqHtml;
+
+        renderSteps();
+
+        const warningsHtml = currentTutorial.warnings ? `
+                <div class="warning-box rounded-2xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center mr-3">
+                            <i class="fas fa-exclamation-triangle text-red-400"></i>
+                        </div>
+                        <h4 class="font-bold text-red-400 text-lg">避坑指南与重要警告（必读）</h4>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        ${currentTutorial.warnings.map(w => `
+                            <div class="flex items-start text-sm text-slate-300 bg-slate-900/30 p-3 rounded-lg border border-red-500/10">
+                                <i class="fas fa-times-circle text-red-400 mt-0.5 mr-2.5 flex-shrink-0 text-xs"></i>
+                                <span class="leading-relaxed">${w}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+        document.getElementById('tutorial-warnings').innerHTML = warningsHtml;
+
+        updateProgress();
+        renderNav();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const mobileMenu = document.getElementById('mobile-nav-menu');
+        const mobileChevron = document.getElementById('mobile-chevron');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        if (mobileChevron) mobileChevron.style.transform = 'rotate(0deg)';
+    }
+
+    function renderSteps() {
+        const container = document.getElementById('steps-container');
+
+        container.innerHTML = currentTutorial.steps.map((step, index) => {
+            const isCurrent = index === currentStep;
+            const isDone = index < currentStep;
+
+            return `
+                    <div class="step-wrapper ${isDone ? 'completed' : ''} mb-2">
+                        <div class="step-node ${isCurrent ? 'current' : isDone ? 'done' : 'pending'}">
+                            ${isDone ? '<i class="fas fa-check text-xs"></i>' : index + 1}
+                        </div>
+
+                        <div class="step-card ${isCurrent ? 'current' : ''} ${isDone ? 'done' : ''} rounded-xl p-5 sm:p-6 bg-slate-800/40">
+                            <h4 class="font-bold text-white text-lg mb-3 ${isCurrent ? 'text-green-400' : ''}">${step.title}</h4>
+
+                            <div class="prose prose-invert max-w-none text-sm text-slate-300 leading-relaxed mb-4">
+                                ${step.content}
+                            </div>
+
+                            ${step.links && step.links.length ? `
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    ${step.links.map(l => {
+                                        const isInternal = l.internal;
+                                        const href = isInternal ? l.url : l.url;
+                                        const linkAttrs = isInternal ?
+                                            `onclick="event.preventDefault(); loadTutorial('${l.url.replace('#', '')}')"` :
+                                            'target="_blank" rel="noopener"';
+                                        return `
+                                            <a href="${href}" ${linkAttrs} class="link-chip border-slate-600 text-slate-300 bg-slate-900/50 hover:bg-slate-700 hover:text-white hover:border-green-500/50">
+                                                <i class="fas ${l.icon} ${isInternal ? 'text-green-400' : 'text-blue-400'} text-xs"></i>
+                                                <span>${l.text}</span>
+                                            </a>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            ` : ''}
+
+                            ${step.tip ? `
+                                <div class="tip-box rounded-lg p-4 text-sm text-slate-300 flex items-start">
+                                    <i class="fas fa-lightbulb text-blue-400 mt-0.5 mr-3"></i>
+                                    <div>
+                                        <strong class="text-blue-400 text-xs uppercase tracking-wider block mb-1">小贴士</strong>
+                                        <span class="leading-relaxed">${step.tip}</span>
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            ${step.warning ? `
+                                <div class="warning-box rounded-lg p-4 text-sm text-slate-300 flex items-start mt-3">
+                                    <i class="fas fa-exclamation-circle text-red-400 mt-0.5 mr-3"></i>
+                                    <div>
+                                        <strong class="text-red-400 text-xs uppercase tracking-wider block mb-1">重要警告</strong>
+                                        <span class="leading-relaxed">${step.warning}</span>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+        }).join('');
+
+        document.getElementById('btn-prev').disabled = currentStep === 0;
+        const nextBtn = document.getElementById('btn-next');
+        const isLast = currentStep === currentTutorial.steps.length - 1;
+
+        if (isLast) {
+            nextBtn.innerHTML = `<span>完成教程</span><i class="fas fa-check-circle"></i>`;
+            nextBtn.className =
+                "action-btn px-6 py-3 rounded-xl text-white font-bold transition flex items-center space-x-2 flex-1 justify-center sm:flex-none";
+        } else {
+            nextBtn.innerHTML = `<span>下一步</span><i class="fas fa-chevron-right text-xs"></i>`;
+            nextBtn.className =
+                "action-btn px-6 py-3 rounded-xl text-white font-bold transition flex items-center space-x-2 flex-1 justify-center sm:flex-none";
+        }
+
+        document.getElementById('step-current-display').textContent = currentStep + 1;
+        document.getElementById('step-total-display').textContent = currentTutorial.steps.length;
+    }
+
+    function nextStep() {
+        if (currentStep < currentTutorial.steps.length - 1) {
+            currentStep++;
+            renderSteps();
+            updateProgress();
+            setTimeout(() => {
+                const nodes = document.querySelectorAll('.step-wrapper');
+                if (nodes[currentStep]) {
+                    nodes[currentStep].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 50);
+        } else {
+            const btn = document.getElementById('btn-next');
+            btn.innerHTML = `<span>已完成</span><i class="fas fa-check-double"></i>`;
+            btn.className =
+                "px-6 py-3 rounded-xl bg-slate-700 text-slate-400 font-bold flex items-center space-x-2 flex-1 justify-center sm:flex-none cursor-default";
+
+            setTimeout(() => {
+                alert('🎉 恭喜您完成本教程！\n\n如遇到问题，欢迎加入交流群 768230613 联系客服。');
+                showHome();
+            }, 300);
+        }
+    }
+
+    function prevStep() {
+        if (currentStep > 0) {
+            currentStep--;
+            renderSteps();
+            updateProgress();
+            setTimeout(() => {
+                const nodes = document.querySelectorAll('.step-wrapper');
+                if (nodes[currentStep]) {
+                    nodes[currentStep].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 50);
+        }
+    }
+
+    function updateProgress() {
+        const total = currentTutorial.steps.length;
+        const progress = ((currentStep + 1) / total) * 100;
+        document.getElementById('progress-bar').style.width = `${progress}%`;
+        document.getElementById('progress-text').textContent = `${Math.round(progress)}%`;
+    }
+
+    function showHome(pushHistory = true) {
+        if (pushHistory && window.location.hash) {
+            history.pushState(null, '', window.location.href.split('#')[0]);
+        }
+
+        document.getElementById('view-tutorial').classList.add('hidden-section');
+        document.getElementById('view-home').classList.remove('hidden-section');
+        currentTutorial = null;
+        currentStep = 0;
+        renderHome();
+        renderNav();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileNav() {
+        const menu = document.getElementById('mobile-nav-menu');
+        const chevron = document.getElementById('mobile-chevron');
+        if (!menu || !chevron) return;
+        menu.classList.toggle('hidden');
+        chevron.style.transform = menu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (!currentTutorial) return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextStep();
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevStep();
+        if (e.key === 'Escape') showHome();
+    });
+
+    window.addEventListener('popstate', () => {
+        const hashId = decodeURIComponent(window.location.hash.replace('#', ''));
+        if (hashId && tutorials.some(t => t.id === hashId)) {
+            loadTutorial(hashId, false);
+        } else {
+            showHome(false);
+        }
+    });
+
+    init();
+</script>
+</body>
+</html>
